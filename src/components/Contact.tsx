@@ -5,26 +5,41 @@ const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
-        <h3>Contact</h3>
+        {/* Section label */}
+        <div className="contact-header">
+          <p className="contact-label">Get in touch</p>
+          <div className="contact-header-line"></div>
+        </div>
+
+        <h3>
+          Let's work <br />
+          <span>together</span>
+        </h3>
+
         <div className="contact-flex">
+          {/* Column 1 — Contact details */}
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:example@mail.com" data-cursor="disable">
-                example@mail.com
+              <a href="mailto:yasinabdullah5655@gmail.com" data-cursor="disable">
+                yasinabdullah5655@gmail.com
               </a>
             </p>
             <h4>Phone</h4>
             <p>
-              <a href="tel:+9199999999" data-cursor="disable">
-                +91 99999 99999
+              <a href="tel:+923226623029" data-cursor="disable">
+                +92 322 6623029
               </a>
             </p>
+            <h4>Location</h4>
+            <p>Lahore, Pakistan</p>
           </div>
+
+          {/* Column 2 — Social links */}
           <div className="contact-box">
-            <h4>Social</h4>
+            <h4>Connect</h4>
             <a
-              href="https://github.com"
+              href="https://github.com/Abdullah-Yasin215"
               target="_blank"
               data-cursor="disable"
               className="contact-social"
@@ -32,36 +47,30 @@ const Contact = () => {
               Github <MdArrowOutward />
             </a>
             <a
-              href="https://www.linkedin.com"
+              href="https://linkedin.com/in/abdullah-yasin-20b94b350"
               target="_blank"
               data-cursor="disable"
               className="contact-social"
             >
-              Linkedin <MdArrowOutward />
+              LinkedIn <MdArrowOutward />
             </a>
             <a
-              href="https://x.com"
-              target="_blank"
+              href="mailto:yasinabdullah5655@gmail.com"
               data-cursor="disable"
               className="contact-social"
             >
-              Twitter <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
+              Send Email <MdArrowOutward />
             </a>
           </div>
+
+          {/* Column 3 — CTA card */}
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Moncy Yohannan</span>
+              Open to full-time roles, <br />
+              freelance projects &amp; <span>collaborations</span>
             </h2>
             <h5>
-              <MdCopyright /> 2024
+              <MdCopyright /> 2026 Abdullah Yasin
             </h5>
           </div>
         </div>

@@ -1,90 +1,224 @@
+/* ── Contact Section ──────────────────────────────────────────── */
 .contact-section {
   margin: auto;
-  padding-bottom: 100px;
-  margin-top: 100px;
+  padding: 100px 0 120px;
+  margin-top: 0;
+  width: var(--cWidth);
+  max-width: 1920px;
+  box-sizing: border-box;
 }
-.contact-section h3 {
-  font-size: 60px;
-  font-weight: 400;
-  text-transform: uppercase;
-  margin: 0;
+
+@media only screen and (min-width: 900px) {
+  .contact-container {
+    padding-left: 78px;
+    box-sizing: border-box;
+  }
 }
-.contact-flex {
+
+/* ── Section header ──────────────────────────────────────────── */
+.contact-header {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
 }
-.contact-flex h4 {
+
+.contact-label {
+  font-size: 13px;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--accentColor);
   margin: 0;
-  opacity: 0.6;
+  white-space: nowrap;
 }
+
+.contact-header-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(194, 164, 255, 0.4) 0%, transparent 100%);
+}
+
+.contact-section h3 {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  margin: 0 0 70px 0;
+  color: #fff;
+}
+
+.contact-section h3 > span {
+  background: linear-gradient(135deg, var(--accentColor) 0%, #7f40ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ── Three-column grid ───────────────────────────────────────── */
+.contact-flex {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ── Individual contact box ──────────────────────────────────── */
 .contact-box {
   display: flex;
   flex-direction: column;
+  gap: 0;
 }
+
+/* Column labels */
+.contact-flex h4 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(194, 164, 255, 0.7);
+  margin: 0 0 8px 0;
+  margin-top: 28px;
+}
+
+.contact-flex h4:first-child {
+  margin-top: 0;
+}
+
+/* Values */
 .contact-flex p {
-  margin-top: 10px;
-  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(234, 229, 236, 0.85);
+  margin: 0 0 4px 0;
+  line-height: 1.5;
 }
+
+.contact-flex a {
+  color: rgba(234, 229, 236, 0.85);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-flex a:hover {
+  color: var(--accentColor);
+}
+
+/* ── Social links ────────────────────────────────────────────── */
 a.contact-social {
-  font-size: 25px;
-  border-bottom: 1px solid #ccc;
-}
-.contact-box h2 {
+  font-size: 20px;
   font-weight: 400;
-  font-size: 23px;
-  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(234, 229, 236, 0.85);
+  text-decoration: none;
+  transition: color 0.25s, border-color 0.25s, gap 0.25s;
 }
+
+a.contact-social:first-of-type {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+a.contact-social:hover {
+  color: var(--accentColor);
+  border-color: rgba(194, 164, 255, 0.4);
+  gap: 14px;
+}
+
+a.contact-social svg {
+  flex-shrink: 0;
+}
+
+/* ── CTA box (right column) ──────────────────────────────────── */
+.contact-box:last-child {
+  background: rgba(194, 164, 255, 0.05);
+  border: 1px solid rgba(194, 164, 255, 0.15);
+  border-radius: 16px;
+  padding: 40px;
+  gap: 24px;
+  justify-content: space-between;
+  min-height: 160px;
+}
+
+.contact-box h2 {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0;
+  color: #fff;
+  flex: 1;
+}
+
 .contact-box h2 > span {
   color: var(--accentColor);
 }
+
 .contact-box h5 {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
   display: flex;
-  gap: 10px;
-  opacity: 0.5;
+  align-items: center;
+  gap: 6px;
+  color: rgba(234, 229, 236, 0.4);
+  margin: 0;
 }
-@media only screen and (max-width: 1600px) {
-  .contact-section h3 {
-    font-size: 50px;
-  }
-  .contact-box h2 {
-    font-size: 20px;
-  }
-  a.contact-social {
-    font-size: 22px;
-  }
-}
+
+/* ── Responsive ──────────────────────────────────────────────── */
 @media only screen and (max-width: 1300px) {
-  .contact-section h3 {
-    font-size: 40px;
+  .contact-flex {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .contact-box:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    min-height: auto;
+    padding: 30px 36px;
   }
   .contact-box h2 {
-    font-size: 18px;
-  }
-  a.contact-social {
     font-size: 20px;
   }
-  .contact-flex p {
-    margin-top: 0px;
-  }
 }
+
 @media only screen and (max-width: 900px) {
-  .contact-flex {
-    flex-direction: column;
-    gap: 40px;
-  }
-  .contact-flex p {
-    margin-bottom: 0px;
-  }
-  .contact-flex h4 {
+  .contact-section {
+    padding: 70px 0 80px;
     margin-top: 20px;
   }
+  .contact-flex {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .contact-box {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .contact-box:last-child {
+    grid-column: auto;
+    flex-direction: column;
+    border: 1px solid rgba(194, 164, 255, 0.15);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 24px;
+  }
+  .contact-section h3 {
+    margin-bottom: 48px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .contact-section h3 {
+    font-size: 36px;
+    letter-spacing: -0.5px;
+  }
   .contact-section {
-    margin-top: 50px;
-    padding-bottom: 50px;
+    padding: 50px 0 60px;
   }
   .contact-container {
     width: calc(100% - 25px);

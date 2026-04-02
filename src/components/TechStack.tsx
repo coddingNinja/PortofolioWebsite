@@ -14,13 +14,13 @@ import {
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
   "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
   "/images/typescript.webp",
   "/images/javascript.webp",
+  "/images/mysql.webp",
+  "/images/node2.webp",
+  "/images/express.webp",
+  "/images/next2.webp",
+  "/images/mongo.webp",
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
@@ -129,11 +129,12 @@ const TechStack = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
+      const workElem = document.getElementById("work");
+      if (!workElem) return;
+      
+      const rect = workElem.getBoundingClientRect();
+      // Activate when the bottom of Work starts moving up OR when near TechStack
+      setIsActive(rect.bottom < window.innerHeight * 1.5);
     };
     document.querySelectorAll(".header a").forEach((elem) => {
       const element = elem as HTMLAnchorElement;
@@ -168,11 +169,16 @@ const TechStack = () => {
 
   return (
     <div className="techstack">
-      <h2> My Techstack</h2>
-
+      <div className="techstack-header">
+        <h2>My <span>Tech Stack</span></h2>
+        <p>
+          Specialized in full-stack development with .NET Core, FastAPI, React, and modern cloud technologies.
+          Experienced in microservices architecture, real-time features, AI/ML integration, and database design.
+        </p>
+      </div>
       <Canvas
         shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
+        gl={{ alpha: true, antialias: true }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
         className="tech-canvas"
